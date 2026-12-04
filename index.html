@@ -7,11 +7,7 @@
   <meta name="theme-color" content="#1b1b1b">
   <meta name="description"
     content="Portofolio Muhamad Ma'ruf Harlen Pratama, Web Developer dan mahasiswa Teknik Informatika.">
-  <title>Muhamad Ma'ruf Harlen Pratama — Web Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <title>Muhamad Ma'ruf Harlen Pratama | Web Developer</title>
   <style>
     :root {
       --ink: #161616;
@@ -44,9 +40,8 @@
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
 
     a {
@@ -149,7 +144,11 @@
     .hero-content {
       position: relative;
       z-index: 1;
-      padding-block: 68px 84px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 340px);
+      align-items: center;
+      gap: clamp(28px, 5vw, 64px);
+      padding-block: 60px 72px;
     }
 
     .eyebrow,
@@ -164,13 +163,31 @@
     }
 
     .hero h1 {
-      max-width: 960px;
-      margin: 24px 0 22px;
-      font-size: clamp(46px, 8.2vw, 112px);
+      max-width: 720px;
+      margin: 18px 0 18px;
+      font-size: clamp(38px, 5.4vw, 76px);
       font-weight: 800;
-      line-height: 0.94;
-      letter-spacing: -0.045em;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
       text-transform: uppercase;
+    }
+
+    .hero-media {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 18px 40px rgb(22 22 22 / 8%);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
     }
 
     .hero h1 span {
@@ -412,7 +429,7 @@
     .project-copy h3 {
       margin: 0 0 6px;
       font-size: clamp(22px, 2.6vw, 32px);
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.03em;
     }
 
@@ -423,7 +440,7 @@
       font-weight: 600;
     }
 
-    .project-copy p:last-child {
+    .project-copy p:last-of-type {
       max-width: 600px;
       margin: 0;
       color: var(--ink-soft);
@@ -479,6 +496,62 @@
       color: var(--gray-500);
       font-size: 12px;
       font-weight: 600;
+    }
+
+    .project-card--featured {
+      grid-template-columns: 56px minmax(0, 1fr) minmax(340px, 480px);
+      align-items: start;
+      gap: 24px;
+    }
+
+    .project-card--featured .project-copy {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .project-card--featured .project-side {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .project-visual {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .project-preview {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      box-shadow: 0 8px 20px rgb(22 22 22 / 6%);
+    }
+
+    .project-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 260ms ease;
+    }
+
+    .project-preview--mobile {
+      max-width: 185px;
+      border-radius: 16px;
+      background: #000;
+    }
+
+    .project-card--featured:hover .project-preview img {
+      transform: scale(1.03);
     }
 
     .skills-section {
@@ -681,15 +754,15 @@
     }
 
     .coursework summary::after {
-      content: "+";
-      font-size: 16px;
+      content: "▾";
+      font-size: 14px;
       font-weight: 600;
       color: var(--gray-500);
       transition: transform 150ms ease;
     }
 
     .coursework[open] summary::after {
-      content: "−";
+      content: "▴";
     }
 
     .coursework-list {
@@ -901,7 +974,15 @@
       }
 
       .hero-content {
-        padding-block: 44px 48px;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-block: 28px 42px;
+      }
+
+      .hero-media {
+        width: 100%;
+        max-width: 440px;
+        aspect-ratio: 4 / 3;
       }
 
       .hero h1 {
@@ -961,9 +1042,10 @@
         margin-right: 10px;
       }
 
-      .project-card {
+      .project-card,
+      .project-card--featured {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 12px;
         padding: 20px;
       }
 
@@ -975,6 +1057,18 @@
         grid-column: 1;
         gap: 14px;
         margin-top: 4px;
+      }
+
+      .project-card--featured .project-side {
+        margin-top: 14px;
+      }
+
+      .project-preview {
+        margin-top: 4px;
+      }
+
+      .project-visual {
+        align-items: flex-start;
       }
 
       .skill-groups {
@@ -1028,7 +1122,12 @@
       }
 
       .hero-content {
-        padding-block: 36px 40px;
+        gap: 20px;
+        padding-block: 24px 36px;
+      }
+
+      .hero-media {
+        max-width: 100%;
       }
 
       .hero h1 {
@@ -1045,6 +1144,18 @@
 
       .section {
         padding-block: 36px;
+      }
+
+      .project-card--featured .project-side {
+        margin-top: 14px;
+      }
+
+      .project-preview {
+        margin-top: 4px;
+      }
+
+      .project-visual {
+        align-items: flex-start;
       }
 
       .skill-groups {
@@ -1111,18 +1222,22 @@
   <main>
     <section class="hero" id="home">
       <div class="container hero-content">
-        <p class="eyebrow">Full-stack Web Developer · Bandung</p>
-        <h1>Muhamad Ma'ruf <span>Harlen Pratama</span></h1>
-        <p class="hero-summary">
-          Full-stack Web Developer dan mahasiswa Teknik Informatika di Institut LPKIA
-          Bandung yang berfokus pada Laravel, database relasional, dan pengembangan
-          aplikasi web.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#work">Lihat project <span aria-hidden="true">↘</span></a>
-          <a class="button button-outline" href="mailto:tamapratama804@gmail.com">Hubungi saya</a>
+        <div class="hero-main">
+          <p class="eyebrow">Full-stack Web Developer · Bandung</p>
+          <h1>Muhamad Ma'ruf <span>Harlen Pratama</span></h1>
+          <p class="hero-summary">
+            Full-stack Web Developer dan mahasiswa Teknik Informatika di Institut LPKIA
+            Bandung yang berfokus pada Laravel, database relasional, dan pengembangan
+            aplikasi web.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">Lihat project <span aria-hidden="true">↘</span></a>
+            <a class="button button-outline" href="mailto:tamapratama804@gmail.com">Hubungi saya</a>
+          </div>
         </div>
-        <!-- <p class="hero-note">Scroll untuk melihat lebih banyak ↓</p> -->
+        <figure class="hero-media">
+          <img src="assets/profile.jpg" alt="Foto Muhamad Ma'ruf Harlen Pratama">
+        </figure>
       </div>
     </section>
 
@@ -1193,94 +1308,132 @@
           <h2>Beberapa hal yang sudah saya bangun.</h2>
         </div>
         <div class="project-list">
-          <article class="project-card">
+          <article class="project-card project-card--featured">
             <span class="project-number">01</span>
             <div class="project-copy">
               <h3>Arina Trans</h3>
               <p class="project-subtitle">Website company profile · Jasa perjalanan &amp; transportasi</p>
               <p>Mengembangkan website yang menyajikan informasi perusahaan dan paket layanan agar mudah diakses calon
                 pelanggan.</p>
+              <div class="project-side">
+                <div class="tag-list"><span class="tag">Laravel</span><span class="tag">Deployed</span></div>
+              </div>
             </div>
-            <div class="project-side">
-              <div class="tag-list"><span class="tag">Laravel</span><span class="tag">Deployed</span></div>
+            <div class="project-visual">
+              <a class="project-preview" href="https://arinatrans.com/" target="_blank" rel="noreferrer"
+                aria-label="Pratinjau website Arina Trans">
+                <img src="assets/arina-trans.jpg" alt="Tampilan website Arina Trans" loading="lazy">
+              </a>
               <a class="project-link" href="https://arinatrans.com/" target="_blank" rel="noreferrer">Kunjungi website
                 ↗</a>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card project-card--featured">
             <span class="project-number">02</span>
             <div class="project-copy">
               <h3>Point of Sale</h3>
               <p class="project-subtitle">Aplikasi internal · Perusahaan kain</p>
               <p>Mengembangkan fitur CRUD, pencatatan barang dan transaksi, serta mengelola database relasional untuk
                 kebutuhan operasional.</p>
+              <div class="project-side">
+                <div class="tag-list"><span class="tag">Laravel</span><span class="tag">MySQL</span><span
+                    class="tag">Backend</span></div>
+              </div>
             </div>
-            <div class="project-side">
-              <div class="tag-list"><span class="tag">Laravel</span><span class="tag">MySQL</span><span
-                  class="tag">Backend</span></div>
+            <div class="project-visual">
+              <div class="project-preview">
+                <img src="assets/pos-dianaalicollection.jpg" alt="Tampilan dashboard Point of Sale Dianaalicollection"
+                  loading="lazy">
+              </div>
               <span class="project-meta">Dianaalicollection</span>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card project-card--featured">
             <span class="project-number">03</span>
             <div class="project-copy">
               <h3>Coop Music</h3>
               <p class="project-subtitle">Aplikasi musik kolaboratif</p>
               <p>Aplikasi web untuk mendengarkan musik bersama. Mencakup pengelolaan lagu, album, playlist, ruang musik,
                 anggota, dan eksplorasi sinkronisasi pemutaran.</p>
+              <div class="project-side">
+                <div class="tag-list"><span class="tag">Laravel</span><span class="tag">MySQL</span><span
+                    class="tag">YouTube Music API</span></div>
+              </div>
             </div>
-            <div class="project-side">
-              <div class="tag-list"><span class="tag">Laravel</span><span class="tag">MySQL</span><span
-                  class="tag">YouTube Music API</span></div>
+            <div class="project-visual">
+              <div class="project-preview">
+                <img src="assets/coop-music.jpg" alt="Tampilan aplikasi web Coop Music" loading="lazy">
+              </div>
               <span class="project-meta">Eksplorasi aplikasi web</span>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card project-card--featured">
             <span class="project-number">04</span>
             <div class="project-copy">
               <h3>Sistem Buku Tamu QR Code</h3>
               <p class="project-subtitle">Sistem informasi berbasis web · Metode Waterfall</p>
-              <p>Merancang sistem pencatatan buku tamu dengan Laravel dan QR Code. Tamu yang terdaftar di awal dapat
-                memindai QR saat memasuki perpustakaan atau ruangan lain sehingga lokasi kunjungan dapat dipantau.</p>
+              <p>Merancang sistem pencatatan buku tamu dengan Laravel dan QR Code. Tamu yang sudah terdaftar dapat
+                menggunakan QR Code miliknya untuk melakukan pencatatan kunjungan di perpustakaan atau ruangan lain yang
+                memerlukan daftar tamu.</p>
+              <div class="project-side">
+                <div class="tag-list"><span class="tag">Laravel</span><span class="tag">QR Code</span><span
+                    class="tag">MySQL</span></div>
+              </div>
             </div>
-            <div class="project-side">
-              <div class="tag-list"><span class="tag">Laravel</span><span class="tag">QR Code</span><span
-                  class="tag">MySQL</span></div>
+            <div class="project-visual">
+              <div class="project-preview">
+                <img src="assets/buku-tamu.jpg" alt="Tampilan Form Registrasi Tamu PSDMBP Bandung" loading="lazy">
+              </div>
               <span class="project-meta">PSDMBP Bandung</span>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card project-card--featured">
             <span class="project-number">05</span>
             <div class="project-copy">
               <h3>Digikaf</h3>
               <p class="project-subtitle">Aplikasi Point of Sale · Pemrograman Piranti Bergerak</p>
               <p>Mengembangkan aplikasi Point of Sale berbasis Framework7 dengan Supabase sebagai backend untuk
                 pengelolaan data dan pencatatan transaksi.</p>
+              <div class="project-side">
+                <div class="tag-list"><span class="tag">Framework7</span><span class="tag">Supabase</span><span
+                    class="tag">POS</span></div>
+              </div>
             </div>
-            <div class="project-side">
-              <div class="tag-list"><span class="tag">Framework7</span><span class="tag">Supabase</span><span
-                  class="tag">POS</span></div>
+            <div class="project-visual">
+              <div class="project-preview">
+                <img src="assets/digikaf.jpg" alt="Tampilan dashboard aplikasi Point of Sale Digikaf" loading="lazy">
+              </div>
               <span class="project-meta">Proyek mata kuliah</span>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card project-card--featured">
             <span class="project-number">06</span>
             <div class="project-copy">
               <h3>RuangBaca</h3>
-              <p class="project-subtitle">Desain UI/UX aplikasi mobile · Perancangan Antar Muka Aplikasi<!--  --></p>
+              <p class="project-subtitle">Desain UI/UX aplikasi mobile · Perancangan Antar Muka Aplikasi</p>
               <p>Merancang desain antarmuka di Figma untuk aplikasi perpustakaan digital berbasis mobile, mencakup
                 pencarian koleksi, detail dan ketersediaan buku, pengajuan peminjaman, pengingat pengembalian, serta
                 riwayat peminjaman.</p>
+              <div class="project-side">
+                <div class="tag-list"><span class="tag">Figma</span><span class="tag">UI/UX</span><span class="tag">Mobile
+                    Design</span></div>
+                <span class="project-meta">Proyek mata kuliah</span>
+              </div>
             </div>
-            <div class="project-side">
-              <div class="tag-list"><span class="tag">Figma</span><span class="tag">UI/UX</span><span class="tag">Mobile
-                  Design</span></div>
-              <span class="project-meta">Proyek mata kuliah</span>
+            <div class="project-visual">
+              <a class="project-preview project-preview--mobile"
+                href="https://www.figma.com/proto/Y0jbyRAfxAjDseMWymzIqL/Proyek-Perancangan-UI-UX?node-id=77-2&starting-point-node-id=77%3A2"
+                target="_blank" rel="noreferrer" aria-label="Pratinjau prototipe Figma RuangBaca">
+                <img src="assets/ruangbaca.png" alt="Tampilan aplikasi mobile RuangBaca di Figma" loading="lazy">
+              </a>
+              <a class="project-link"
+                href="https://www.figma.com/proto/Y0jbyRAfxAjDseMWymzIqL/Proyek-Perancangan-UI-UX?node-id=77-2&starting-point-node-id=77%3A2"
+                target="_blank" rel="noreferrer">Lihat prototipe Figma ↗</a>
             </div>
           </article>
 
@@ -1414,7 +1567,7 @@
         <article class="education-card">
           <div class="education-period">
             <span>Periode</span>
-            <p class="education-date">2023 — sekarang</p>
+            <p class="education-date">Sejak 2023</p>
           </div>
           <div class="education-main">
             <p class="education-level">Strata 1 · Teknik Informatika</p>
